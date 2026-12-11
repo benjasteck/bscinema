@@ -1,0 +1,473 @@
+.contentContainer {
+    min-width: 1500px;
+    max-width: 1900px;
+    width: 90%;
+    height: fit-content;
+    margin: 0 auto;
+    padding-top: 50px;
+    display: flex;
+    flex-direction: column;
+}
+
+.friend-offers-section-container {
+        width: 90%;
+        max-width: 1800px;
+        min-width: 1500px;
+        margin: 0 auto;
+        display: flex;
+        margin-top: 50px;
+        flex-direction: column;
+        gap: 50px;
+        color: #f7f2ed;
+    }
+
+    .friend-offers-section-container * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .friend-offers-section-container .title-serif {
+        font-family: "Fraunces", serif;
+    }
+
+    /* Top Hero Header */
+    .hero-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    .hero-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .hero-eyebrow {
+        font-size: 16px;
+        color: #E2CEB1;
+    }
+
+    .hero-main-title {
+        font-size: 60px;
+        font-weight: 500;
+        color: #f7f2ed;
+        line-height: 1.1;
+        max-width: 900px;
+    }
+
+    .hero-side-text {
+        font-size: 16px;
+        color: #E2CEB1;
+        max-width: 380px;
+        text-align: right;
+        line-height: 1.4;
+    }
+
+    /* Calculator Banner Card */
+    .calc-banner {
+        background-color: #E2CEB1;
+        color: #2A0A14;
+        border-radius: 16px;
+        padding: 36px 48px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .calc-left {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .calc-title {
+        font-size: 40px;
+        font-weight: 600;
+        font-weight: normal;
+        color: #2A0A14;
+    }
+
+    .counter-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .counter-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid #b8a688;
+        background-color: transparent;
+        color: #2b131d;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s;
+    }
+
+    .counter-btn:hover {
+        background-color: rgba(0,0,0,0.05);
+    }
+
+    .counter-value {
+        font-size: 40px;
+        font-weight: 500;
+        color: #2b131d;
+    }
+
+    .toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    color: #593f47;
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-radio {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #2b131d;
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    margin: 0;
+}
+
+.toggle-radio:checked {
+    border-color: #2b131d;
+}
+
+.toggle-radio:checked::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: #2b131d;
+    border-radius: 50%;
+    display: block;
+}
+
+    /* Price Display Middle */
+    .calc-price-display {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 0 20px;
+        text-align: right;
+    }
+
+    .per-person-label {
+        font-size: 16px;
+        color: #7A1F35;
+    }
+
+    .price-large-num {
+        
+        font-size: 60px;
+        font-weight: 600;
+        color: #7A1F35;
+        line-height: 1;
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 12px;
+    }
+
+.price-large-num span{
+   font-family: "Fraunces", serif !important; 
+}
+
+    .strikethrough-price {
+        font-size: 24px;
+        color: #8c5d67;
+        text-decoration: line-through;
+    }
+
+    .total-price-sub {
+        font-size: 16px;
+        color: #593f47;
+        margin-top: 4px;
+    }
+
+    /* Right Description */
+    .calc-right {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        border-left: 2px dashed #b8a688;
+        padding-left: 40px;
+    }
+
+    .calc-desc-text {
+        font-size: 16px;
+        color: #593f47;
+        line-height: 1.5;
+    }
+
+    .savings-badge-pill {
+        background-color: #2b131d;
+        color: #f7f2ed;
+        font-size: 16px;
+        padding: 10px 20px;
+        border-radius: 20px;
+        width: fit-content;
+        font-weight: 500;
+    }
+
+    /* All Offers Section */
+    .all-offers-section {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .section-subtitle {
+        font-size: 40px;
+        font-weight: 500;
+        color: #f7f2ed;
+    }
+
+
+    .offer-box {
+        background-color: #3B1220;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 400px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .offer-box-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .offer-box-title {
+        font-size: 20px;
+        color: #f7f2ed;
+        font-weight: 500;
+    }
+
+    .everyone-badge {
+        background-color: #e6d3b3;
+        color: #2b131d;
+        font-size: 14px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .offer-box-desc {
+        font-size: 16px;
+        color: #b3a4a8;
+        line-height: 1.4;
+        margin-top: 20px;
+    }
+
+    .bottom-info-note {
+        font-size: 16px;
+        color: #E2CEB1;
+        margin-top: 4px;
+    }
+
+    .benefits-comparison-section-container {
+        width: 90%;
+        max-width: 1800px;
+        min-width: 1500px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        color: #ffffff;
+        margin-top: 100px;
+    }
+
+    .benefits-comparison-section-container * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .benefits-comparison-section-container .title-serif {
+        font-family: "Fraunces", serif;
+    }
+
+    /* Header text */
+    .benefits-header {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .benefits-main-title {
+        font-size: 60px;
+        font-weight: 500;
+        color: #f7f2ed;
+        line-height: 1.1;
+    }
+
+    .benefits-subtitle {
+        font-size: 16px;
+        color: #9c8a90;
+    }
+
+    /* Main Grid: Table on left, Card on right */
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 40px;
+        align-items: flex-start;
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .comparison-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .comparison-row.header-row {
+        padding-top: 0;
+        padding-bottom: 14px;
+        font-size: 16px;
+        color: #9c8a90;
+    }
+
+    .comparison-row.header-row .col-center {
+        text-align: center;
+    }
+
+    .comparison-cell {
+        font-size: 16px;
+        color: #f7f2ed;
+    }
+
+    .comparison-cell.col-center {
+        text-align: center;
+    }
+
+    .check-icon {
+        color: #f7f2ed;
+        font-size: 18px;
+    }
+
+    .dash-icon {
+        color: #7a666e;
+        font-size: 18px;
+    }
+
+    /* Right Card (Beige Card) */
+    .membership-promo-card {
+        background-color: #e6d3b3;
+        color: #2b131d;
+        border-radius: 16px;
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .promo-eyebrow {
+        font-size: 16px;
+        color: #8c5d67;
+        font-weight: 500;
+    }
+
+    .promo-title {
+        font-size: 40px;
+        font-weight: normal;
+        color: #2b131d;
+        line-height: 1.1;
+    }
+
+    .promo-desc {
+        font-size: 16px;
+        color: #593f47;
+        line-height: 1.5;
+        margin-top: -10px;
+    }
+
+    .promo-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .create-account-btn {
+        background-color: transparent;
+        border: 1px solid #b8a688;
+        border-radius: 12px;
+        padding: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #2b131d;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.2s;
+    }
+
+    .create-account-btn:hover {
+        background-color: rgba(0,0,0,0.03);
+    }
+
+    .become-member-btn {
+        background-color: #f6c443;
+        border: none;
+        border-radius: 12px;
+        padding: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #2b131d;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.2s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .become-member-btn:hover {
+        background-color: #eab430;
+    }
+    .offers-grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #E2CEB1 #2A0A14;
+}
+
+.offer-box {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+}

@@ -1,0 +1,18 @@
+
+# Local configuration and secrets
+/config/constants.php
+/config/Mail.php
+/config/Stripe.php
+
+# Dependencies
+/vendor/
+
+# Environment files
+.env
+.env.*
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

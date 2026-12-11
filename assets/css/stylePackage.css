@@ -1,0 +1,28 @@
+#adventure {
+
+    padding: 100px 0 0;
+    background-color: #2A0A14;
+}
+#events {
+
+    padding: 100px 0 0;
+    background-color: #2A0A14;
+}
+.eventPlanForm {
+    display: flex;
+    
+    gap: 12px;
+    width: 100%;
+}
+.counter-wrapper{
+    margin-top: auto;
+}
+.counter-wrapper,
+.eventPlanForm {
+    display: none;
+}
+
+.menu.expanded .counter-wrapper,
+.menu.expanded .eventPlanForm {
+    display: flex;
+}

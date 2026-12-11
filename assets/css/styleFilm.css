@@ -1,0 +1,352 @@
+#movie-summary-section {
+
+    /* Deep burgundy/brown cinema background */
+    color: #f7f4ed;
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.summary-container {
+    width: 90%;
+    max-width: 1800px;
+    min-width: 1500px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: flex-start;
+    margin: 0 auto;
+}
+
+/* Left Column Styling */
+.summary-left {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Responsive YouTube Embed */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 50%;
+    /* 16:9 Aspect Ratio */
+    height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #000;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.movie-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.movie-main-title {
+    font-size: 48px;
+    font-family: serif;
+    font-weight: 700;
+    margin: 0;
+    color: #f7f4ed;
+}
+
+.genre-pills {
+    display: flex;
+    gap: 10px;
+}
+
+.genre-pill {
+    background-color: #E2CEB1;
+    color: #2A0A14;
+    border: 1px solid #E2CEB1;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.movie-description {
+    font-size: 16px;
+
+    color: #F7ECDD;
+    margin: 0;
+
+}
+
+/* Right Column: Plan Card Styling */
+.summary-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.plan-card {
+    background-color: #E2CEB1;
+    /* Soft warm beige ticket card background */
+    color: #2A0A14;
+    width: 100%;
+    max-width: 750px;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Top Banner */
+.plan-banner {
+    background-color: #2A0A14;
+    color: #F7ECDD;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Showtime & Price Header */
+.plan-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 0;
+}
+
+.evening-label {
+    font-size: 13px;
+    color: #735f55;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.showing-time {
+    font-size: 40px;
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    margin: 4px 0 6px 0;
+    color: #2A0A14;
+}
+
+.showing-meta {
+    font-size: 16px;
+    color: #2A0A14;
+    display: flex;
+    gap: 8px;
+}
+
+.price-block {
+    text-align: right;
+}
+
+.total-price {
+    font-size: 60px;
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    color: #7A1F35;
+    /* Deep red price accent */
+    line-height: 1;
+    display: block;
+}
+
+.price-sub {
+    font-size: 16px;
+    color: #2A0A14;
+    margin-top: 4px;
+    display: block;
+}
+
+.card-divider {
+    height: 1px;
+    background-color: #d9c7ad;
+    border-top: 1px dashed #b8a38a;
+}
+
+/* Discounts Section */
+.discounts-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section-subtitle {
+    font-size: 16px;
+    color: #8c2323;
+    font-weight: 600;
+}
+
+.discount-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #E2CEB1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #2A0A14;
+    font-size: 16px;
+}
+
+.discount-table th,
+.discount-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #2A0A14;
+}
+
+.discount-table th {
+    font-weight: 600;
+    color: #5c4b42;
+    font-size: 16px;
+    text-transform: uppercase;
+    background-color: #E2CEB1;
+}
+
+.discount-table tr:last-child td {
+    border-bottom: none;
+}
+
+.discount-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    padding: 4px 0;
+}
+
+.strikethrough {
+    text-decoration: line-through;
+    color: #8c786c;
+}
+
+.savings-badge {
+    background-color: #2b170f;
+    color: #f7f4ed;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Action Links (Change time/size/date) */
+.plan-actions {
+    display: flex;
+    gap: 20px;
+    font-size: 16px;
+}
+
+.action-link {
+    color: #1a0f13;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.action-link:hover {
+    color: #8c2323;
+}
+
+/* Main Button */
+.btn-group-invite {
+    background-color: #ffcc4a;
+    /* Vibrant yellow action button matching theme */
+    color: #1a0f13;
+    border: none;
+    border-radius: 50px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-group-invite:hover {
+    background-color: #ffd666;
+    transform: translateY(-1px);
+}
+
+.helper-note {
+    font-size: 16px;
+    color: #735f55;
+    line-height: 1.4;
+    margin: 0;
+
+}
+
+#movie-meta-section {
+
+    /* Deep burgundy/brown cinema background */
+    color: #f7f4ed;
+
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.meta-container {
+    width: 90%;
+    max-width: 1800px;
+    min-width: 1500px;
+    margin: 0 auto;
+}
+
+/* The Rounded Card Wrapper */
+.meta-card {
+
+    /* Slightly lighter shade for the card container */
+    border: 1px solid rgba(247, 244, 237, 0.1);
+    border-radius: 16px;
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Row Grid Setup */
+.meta-grid-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+/* Individual Data Point */
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.meta-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f7f4ed;
+}
+
+.meta-value {
+    font-size: 14px;
+    color: #bfa89b;
+    line-height: 1.4;
+}
+
+/* Star Rating Styling */
+.stars {
+    color: #d94141;
+    /* Red star highlight matching cinema design */
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+/* Responsive adjustment for the bottom row since it has fewer items */
+footer {
+    margin-top: 580px;
+}
