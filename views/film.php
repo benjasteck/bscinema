@@ -58,7 +58,7 @@ extract($filmData);
         <section id="movie-summary-section">
             <div class="summary-container">
 
-                <!-- Left Column: Video Trailer, Title, Genres, Excerpt -->
+                
                 <div class="summary-left">
 
                     <div class="video-wrapper">
@@ -93,16 +93,16 @@ extract($filmData);
 
                 </div>
 
-                <!-- Right Column: Interactive Plan Summary Card -->
+                
                 <div class="summary-right">
                     <div class="plan-card">
 
-                        <!-- Top Notification Banner -->
+                        
                         <div class="plan-banner">
                             Your plan is ready. Change anything that doesn't fit.
                         </div>
 
-                        <!-- Showtime & Pricing Header -->
+                        
                         <div class="plan-header-info">
 
                             <div class="time-block">
@@ -140,7 +140,7 @@ extract($filmData);
 
                         <div class="card-divider"></div>
 
-                        <!-- Sales and Discounts Section -->
+                        
                         <table class="discount-table">
 
                             <thead>
@@ -213,14 +213,14 @@ extract($filmData);
 
 
 
-                        <!-- Customization Action Links -->
+                        
                         <div class="plan-actions">
                             <a href="#change-time" class="action-link">Change time</a>
                             <a href="#change-size" class="action-link">Change size</a>
                             <a href="#change-date" class="action-link">Change date</a>
                         </div>
 
-                        <!-- Main Button -->
+                       
                         <?php
                         $returnUrl = $_SERVER['REQUEST_URI'];
                         ?>
@@ -241,7 +241,7 @@ extract($filmData);
                             </a>
                         <?php endif; ?>
 
-                        <!-- Small Helper Note -->
+                       
                         <p class="helper-note">
                             Reserve the seats and invite your friends. Everyone pays their own part in the group so no
                             payment needed here.
@@ -256,7 +256,7 @@ extract($filmData);
             <div class="meta-container">
                 <div class="meta-card">
 
-                    <!-- Top Row -->
+                  
                     <div class="meta-grid-row">
 
                         <div class="meta-item">

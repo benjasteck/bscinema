@@ -40,7 +40,7 @@ extract($offersData);
 
     <div class="friend-offers-section-container">
 
-        <!-- Top Hero Header -->
+
         <div class="hero-header">
             <div class="hero-title-group">
                 <span class="hero-eyebrow">Offers</span>
@@ -55,7 +55,7 @@ extract($offersData);
             </p>
         </div>
 
-        <!-- Calculator Banner Card -->
+
         <div class="calc-banner">
 
             <div class="calc-left">
@@ -100,14 +100,14 @@ extract($offersData);
 
         </div>
 
-        <!-- All Our Offers Section -->
+
         <div class="all-offers-section">
 
             <h3 class="section-subtitle title-serif">All our offers</h3>
 
             <div class="offers-grid">
 
-                <!-- Automatic group discount -->
+
                 <div class="offer-box">
                     <div>
                         <div class="offer-box-top">
@@ -122,7 +122,7 @@ extract($offersData);
                     </div>
                 </div>
 
-                <!-- Automatic membership discount -->
+
                 <div class="offer-box">
                     <div>
                         <div class="offer-box-top">
@@ -137,7 +137,7 @@ extract($offersData);
                     </div>
                 </div>
 
-                <!-- Database offers -->
+
                 <?php foreach ($offers as $item): ?>
 
                 <div class="offer-box">
@@ -184,15 +184,15 @@ extract($offersData);
 
 </html>
 <div class="benefits-comparison-section-container">
-    <!-- Header -->
+
     <div class="benefits-header">
         <h1 class="benefits-main-title title-serif">Get the full benefits. It's free.</h1>
         <p class="benefits-subtitle">A profile takes a minute, and you don't need one to join a friend's plan.</p>
     </div>
 
-    <!-- Content Grid -->
+
     <div class="benefits-grid">
-        <!-- Left Table -->
+
         <div class="comparison-table">
             <div class="comparison-row header-row">
                 <div class="comparison-cell"></div>
@@ -251,7 +251,7 @@ extract($offersData);
             </div>
         </div>
 
-        <!-- Right Promo Card -->
+
         <div class="membership-promo-card">
             <span class="promo-eyebrow">Memberships</span>
             <h2 class="promo-title title-serif">Become a member and start saving</h2>
