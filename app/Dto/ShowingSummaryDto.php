@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Read model: showing + occupancy/revenue summary for admin bookings.
- */
 class ShowingSummaryDto
 {
     private Showing $showing;

@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Domain model: one saved price line on a plan (table plan_price_lines).
- */
 class PlanPriceLine
 {
     private ?int $planPriceLineId = null;

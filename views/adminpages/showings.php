@@ -44,7 +44,7 @@ extract($showingData);
 
 
 
-        <!-- Showing form -->
+
         <div class="showingContents">
 
             <section class="admin-section">
@@ -140,7 +140,7 @@ extract($showingData);
             </section>
 
 
-            <!-- Showing overview -->
+
 
             <section class="admin-section">
 

@@ -67,7 +67,7 @@ extract($companyData);
             <?php endif; ?>
         </section>
 
-        <!-- Opening hours -->
+
         <section class="admin-section">
             <h2>Opening hours</h2>
 
@@ -121,7 +121,7 @@ extract($companyData);
             <?php endif; ?>
         </section>
 
-        <!-- Contact information -->
+
         <section class="admin-section">
             <h2>Contact information</h2>
 

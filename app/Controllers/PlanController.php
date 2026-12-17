@@ -52,12 +52,6 @@ class PlanController
         $this->pricingService = $pricingService;
     }
 
-    /**
-     * Handles every request to views/plan.php:
-     *   ?invite=CODE  -> view/join a plan through an invitation link
-     *   ?plan=ID      -> view a plan you belong to
-     *   (POST only)   -> create a new plan, then redirect to ?plan=ID
-     */
     public function index()
     {
         $userId = $_SESSION['user_id'] ?? null;
@@ -66,7 +60,7 @@ class PlanController
         $showInviteForm = false;
         $inviteError = '';
         $this->planRepository->expireOverduePlans();
-        // ---- 1. Work out which plan we are looking at -------------------
+        // find hvilken plan der skal vises, enten via invite eller plan id. Hvis ingen af delene er sat, så opret en ny plan.
         if (isset($_GET['invite'])) {
 
             $inviteCode = is_string($_GET['invite']) ? trim($_GET['invite']) : '';
@@ -93,7 +87,6 @@ class PlanController
             $plan = $this->planRepository->getPlanDetailsById($planId, $userId);
         } else {
 
-            // Creating a plan always ends in a redirect or an abort.
             $this->requireLogin($userId);
             $this->createPlan($userId);
         }
@@ -103,7 +96,7 @@ class PlanController
         $isOrganiser = $userId
             && (int) $userId === (int) $plan->getOrganiserId();
 
-        // ---- 2. Handle POST actions (packages and seats) ----------------
+        // håndter post requests, hvis der er nogen. Hvis der er fejl, så gem dem i $errors.
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors = $this->handlePostActions(
                 $plan,
@@ -113,7 +106,7 @@ class PlanController
             );
         }
 
-        // ---- 3. Load everything the view needs --------------------------
+        // hvis participant id ikke er sat i session, så find den og sæt den i session.
         $participants = $this->participantRepository->getPlanParticipants($plan->getPlanId());
         if ($userId) {
             foreach ($participants as $data) {
@@ -131,7 +124,8 @@ class PlanController
         $seatMap = $this->seatRepository->getPlanSeatMap($plan->getPlanId());
         $planPackages = $this->packageRepository->getPlanPackages($plan->getPlanId());
 
-        // ---- 4. Prepare presentation data -------------------------------
+        // klargør data til view. Dette inkluderer at beregne totalpris, pris per person, 
+        //antal pladser, antal betalte deltagere, åbne pladser, og andre relevante oplysninger.
         $seatCount = count($seats);
         $participantCount = count($participants);
 
@@ -163,7 +157,7 @@ class PlanController
         $openSpots = max(0, $seatCount - $participantCount);
         $progressCount = min($paidCount, $seatCount);
 
-        // Prices are stored in øre.
+        // pris gemt i øre, så vi kan undgå floating point problemer. Vi konverterer til kroner først når vi skal vise det.
         $packageTotal = 0;
 
         foreach ($planPackages as $package) {
@@ -173,12 +167,11 @@ class PlanController
         $totalPrice = ((int) $plan->getTotalPrice() + $packageTotal) / 100;
         $pricePerPerson = $seatCount > 0 ? $totalPrice / $seatCount : 0;
 
-        // Row/seat summary text.
+        // hent række og sædenumre for at vise i view. Hvis der ikke er nogen pladser, så vis "-" i stedet.
         $rowLabel = $seats[0]?->getRowNum() ?? '-';
         $firstSeatNumber = $seats[0]?->getSeatNumber() ?? '-';
         $lastSeatNumber = $seats[$seatCount - 1]?->getSeatNumber() ?? '-';
 
-        // Only the organiser's own row is drawn in the small preview.
         $selectedRow = null;
 
         foreach ($seatMap as $seat) {
@@ -237,9 +230,6 @@ class PlanController
         ];
     }
 
-    // ------------------------------------------------------------------
-    // Creating a plan
-    // ------------------------------------------------------------------
 
     private function createPlan($userId)
     {
@@ -270,7 +260,7 @@ class PlanController
             }
         } elseif ($showingId !== null && $showingId !== false) {
 
-            // Movie showing plan.
+            // Film showing plan.
             if ($showingId < 1 || $people > 10) {
                 $errors[] = "Invalid showing or group size.";
             }
@@ -319,13 +309,6 @@ class PlanController
         $this->redirect("/cinema/views/plan.php?plan=" . (int) $planId);
     }
 
-    // ------------------------------------------------------------------
-    // Invitation links
-    // ------------------------------------------------------------------
-
-    /**
-     * @return array [bool $showInviteForm, string $inviteError]
-     */
     private function handleInvite($plan, $userId, $inviteCode)
     {
         $planId = (int) $plan->getPlanId();
@@ -339,7 +322,7 @@ class PlanController
 
         if ($userId && !$isOtherAction) {
 
-            // Logged-in visitors join automatically.
+            // hvis brugeren er logget ind, så prøv at join planen. Hvis det fejler, så vis fejlbesked.
             $result = $this->bookingService->joinPlan($planId, $userId);
 
             if (in_array($result['status'], ['joined', 'already_joined'], true)) {
@@ -350,7 +333,7 @@ class PlanController
             }
         } elseif (!$userId && !$isOtherAction) {
 
-            // Guests must provide their details.
+            // vis invite form, hvis brugeren ikke er logget ind.
             $showInviteForm = empty($_SESSION['participant_ids'][$planId]);
 
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && $showInviteForm) {
@@ -387,13 +370,6 @@ class PlanController
         return [$showInviteForm, $inviteError];
     }
 
-    // ------------------------------------------------------------------
-    // POST actions: add_package / remove_package / change_seats
-    // ------------------------------------------------------------------
-
-    /**
-     * Redirects on success, returns a list of error messages on failure.
-     */
     private function handlePostActions($plan, $isOrganiser, $userId, $inviteCode)
     {
         $errors = [];
@@ -489,13 +465,9 @@ class PlanController
         return $errors;
     }
 
-    // ------------------------------------------------------------------
-    // Helpers
-    // ------------------------------------------------------------------
 
     private function buildImageUrl($plan)
     {
-        // Film plans have a poster, event plans have a picture.
         $path = !empty($plan->getPoster())
             ? $plan->getPoster()
             : ($plan->getEventPicture() ?? '');

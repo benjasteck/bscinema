@@ -103,7 +103,7 @@ class PricingService
             }
         }
 
-        // Final price calculations
+
         $groupTotal = max(0, round($groupTotal, 2));
         $pricePerPerson = round($groupTotal / $people, 2);
 

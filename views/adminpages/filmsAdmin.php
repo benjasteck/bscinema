@@ -48,7 +48,7 @@ $currentPage = 'films';
 
 
 
-                <!-- Film form -->
+
 
                 <section class="admin-section">
                     <?php if (!empty($message)): ?>
@@ -116,7 +116,7 @@ $currentPage = 'films';
                         </div>
 
 
-                        <!-- Genres -->
+
 
                         <div class="form-group">
                             <label>Genres</label>
@@ -126,11 +126,10 @@ $currentPage = 'films';
                                 <?php foreach ($genres as $genre): ?>
 
                                     <label>
-                                        <input type="checkbox" name="genres[]" value="<?= (int)$genre->getGenreId() ?>"
-                                            <?= in_array(
-                                                $genre->getGenreId(),
-                                                $selectedGenres
-                                            ) ? 'checked' : '' ?>>
+                                        <input type="checkbox" name="genres[]" value="<?= (int)$genre->getGenreId() ?>" <?= in_array(
+                                                                                                                            $genre->getGenreId(),
+                                                                                                                            $selectedGenres
+                                                                                                                        ) ? 'checked' : '' ?>>
 
                                         <?= htmlspecialchars($genre->getName()) ?>
                                     </label>
@@ -154,7 +153,7 @@ $currentPage = 'films';
                 </section>
 
 
-                <!-- Film catalogue -->
+
 
                 <section class="admin-section">
 
@@ -225,7 +224,7 @@ $currentPage = 'films';
 
                 </section>
 
-                <!-- Genre management -->
+
 
                 <section class="admin-section">
 

@@ -23,8 +23,10 @@ class FilmsController
         $films = [];
 
         foreach ($rows as $row) {
+            //skal indeholde showing object
             /** @var Showing $showing */
             $showing = $row['showing'];
+            //skal indeholde film object
             /** @var Film $film */
             $film = $row['film'];
             $filmId = $film->getFilmId();

@@ -19,7 +19,7 @@ class AdminController
 
         return [
             'stats' => [
-                // Payments are stored in øre.
+                // betaling gemt som øre i db
                 'revenue_today' => number_format(
                     ((int) $stats['revenue_today']) / 100,
                     2,

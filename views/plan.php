@@ -43,7 +43,7 @@ extract($planData);
         <?php foreach ($errors as $error): ?>
             <p class="invite-modal-error"><?= htmlspecialchars($error) ?></p>
         <?php endforeach; ?>
-        <!-- Top Session Header -->
+
         <div class="session-header">
 
             <div class="session-left">
@@ -86,7 +86,7 @@ extract($planData);
 
         </div>
 
-        <!-- Ticket Section -->
+
         <div class="ticket">
 
             <div class="ticket-left">
@@ -139,7 +139,7 @@ extract($planData);
 
     <div class="friends-seats-section-container">
 
-        <!-- Left Column: Your Friends -->
+
         <div class="friends-section">
 
             <div class="friends-header">
@@ -152,7 +152,7 @@ extract($planData);
 
             </div>
 
-            <!-- Progress Segments -->
+
             <div class="progress-bars">
 
                 <?php for ($i = 0; $i < $seatCount; $i++): ?>
@@ -163,7 +163,7 @@ extract($planData);
 
             </div>
 
-            <!-- Friends List -->
+
             <div class="friend-list">
 
                 <?php foreach ($participants as $participant): ?>
@@ -236,7 +236,7 @@ extract($planData);
 
         </div>
 
-        <!-- Right Column: Seat and Evening Card -->
+
         <div class="ticket-card">
 
             <div class="seats-section">

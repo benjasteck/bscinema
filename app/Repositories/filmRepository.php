@@ -1,10 +1,5 @@
 <?php
 
-/**
- * Data access for Film.
- * Returns and accepts Film domain objects only.
- * Maps DB rows to objects privately — never leaks arrays of film data upward.
- */
 class FilmRepository
 {
     private mysqli $connection;
@@ -71,7 +66,6 @@ class FilmRepository
         mysqli_begin_transaction($this->connection);
 
         try {
-            //get object properties
             $title = $film->getTitle();
             $description = $film->getDescription();
             $trailerUrl = $film->getTrailerUrl() ?: null;
@@ -80,7 +74,7 @@ class FilmRepository
             $ageRating = (int) $film->getAgeRating();
             $rating = $film->getRating();
             $premiere = $film->getPremiere() ?: null;
-            //if we se a filmid this is an update
+            //hvis film id, så er det en update, ellers er det en create.
             if ($filmId) {
                 $sql = "
                     UPDATE film
@@ -103,7 +97,6 @@ class FilmRepository
                     $filmId
                 );
             } else {
-                //if theres no id this is a create film
                 $sql = "
                     INSERT INTO film (
                         title, description, trailer_url, poster,
@@ -130,7 +123,7 @@ class FilmRepository
             mysqli_stmt_close($stmt);
 
             $film->setFilmId($savedFilmId);
-            //delete the genres and insert new ones
+            //dslet alle genre relationer for filmen, og indsæt de nye.
             $stmt = mysqli_prepare($this->connection, "DELETE FROM film_genre WHERE film_id = ?");
             mysqli_stmt_bind_param($stmt, "i", $savedFilmId);
             mysqli_stmt_execute($stmt);
@@ -141,7 +134,6 @@ class FilmRepository
                     $this->connection,
                     "INSERT INTO film_genre (film_id, genre_id) VALUES (?, ?)"
                 );
-                //insert relationship for each genre id
                 foreach ($genreIds as $genreId) {
                     $genreId = (int) $genreId;
                     mysqli_stmt_bind_param($stmt, "ii", $savedFilmId, $genreId);
@@ -181,7 +173,6 @@ class FilmRepository
         return $genres;
     }
 
-    /** @return int[] */
     public function getFilmGenreIds(int $filmId): array
     {
         $sql = "SELECT genre_id FROM film_genre WHERE film_id = ?";
@@ -197,7 +188,6 @@ class FilmRepository
         return $ids;
     }
 
-    //returns array of castmembers
     public function getFilmCast(int $filmId): array
     {
         $sql = "

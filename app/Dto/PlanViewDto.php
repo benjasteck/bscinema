@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Read model: plan entity + joined display fields for plan/payment/profile UI.
- */
 class PlanViewDto
 {
     private Plan $plan;
@@ -158,7 +155,6 @@ class PlanViewDto
         $this->amountPaid = $v;
     }
 
-    // Delegate core plan fields
     public function getPlanId(): ?int
     {
         return $this->plan->getPlanId();

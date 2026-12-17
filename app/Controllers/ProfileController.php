@@ -15,7 +15,7 @@ class ProfileController
     {
         $userId = $_SESSION['user_id'] ?? null;
 
-        // Only logged-in visitors can see their profile.
+        // logged in user required
         if (!$userId) {
             $this->redirect(
                 "/cinema/views/login.php?redirect="
@@ -27,7 +27,7 @@ class ProfileController
 
         $user = $this->userRepository->getUserById($userId);
 
-        // The account no longer exists: end the session.
+        // hvis en ikke logget ind bruger prøver at tilgå profile, så send dem til login.   
         if (!$user) {
             session_unset();
             session_destroy();
@@ -35,7 +35,7 @@ class ProfileController
             $this->redirect("/cinema/views/login.php");
         }
 
-        // Handle offer claims, then redirect so a refresh does not resubmit.
+        // redirect så vi ikke kan refresh og sende POST igen.
         if (
             $_SERVER['REQUEST_METHOD'] === 'POST' &&
             isset($_POST['claim_offer'])
@@ -49,7 +49,7 @@ class ProfileController
         $bookingHistory = $this->userRepository->getUserBookingHistory($userId);
         $offers = $this->offerRepository->getAvailableOffers($userId);
 
-        // One-time flash message from a claim attempt.
+        // sucess besked
         $offerMessage = $_SESSION['profile_offer_message'] ?? null;
         unset($_SESSION['profile_offer_message']);
 
@@ -63,9 +63,6 @@ class ProfileController
         ];
     }
 
-    // ------------------------------------------------------------------
-    // Offer claiming
-    // ------------------------------------------------------------------
 
     private function claimOffer($userId)
     {

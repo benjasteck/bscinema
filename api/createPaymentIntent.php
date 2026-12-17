@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Verify the request came from our payment page.
+//  er vi  sikker på request kom fra os token
 $csrfToken = $_POST['csrf_token'] ?? '';
 
 if (

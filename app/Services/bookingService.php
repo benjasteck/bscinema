@@ -44,7 +44,7 @@ class BookingService
         $previousSeatNumber = null;
 
         foreach ($seats as $seat) {
-            // New row → start counting again
+
             if ($currentRow !== $seat->getRowNum()) {
                 $currentRow = $seat->getRowNum();
                 $consecutiveSeats = 0;
@@ -52,7 +52,7 @@ class BookingService
             }
 
             if ($seat->isAvailable()) {
-                // Next to the previous free seat in this row?
+
                 if (
                     $previousSeatNumber !== null
                     && $seat->getSeatNumber() == $previousSeatNumber + 1
@@ -96,7 +96,7 @@ class BookingService
             mysqli_begin_transaction($this->connection);
             $transactionStarted = true;
 
-            // Lock and retrieve the showing.
+
             $showing = $this->showingRepository
                 ->getShowingForUpdate($showingId);
 
@@ -104,7 +104,7 @@ class BookingService
                 throw new Exception("Showing not found.");
             }
 
-            // Lock the hall.
+
             $hallId = (int) $showing->getHallId();
 
             $hall = $this->hallRepository->lockHall($hallId);
@@ -113,27 +113,27 @@ class BookingService
                 throw new Exception("Showing hall not found.");
             }
 
-            // Calculate the booking deadline.
+
             $deadline = $this->calculateBookingDeadline($showing->getStartsAt());
 
-            // Retrieve available seats.
+
             $availableSeats = $this->seatRepository->getAvailableSeats(
                 $hallId,
                 $showing->getStartsAt(),
                 $showing->getEndsAt()
             );
 
-            // Find enough consecutive seats in the same row.
+
             $selectedSeats = $this->findConsecutiveSeats($availableSeats, $people);
 
             if (count($selectedSeats) !== $people) {
                 throw new Exception("Not enough consecutive seats available.");
             }
 
-            // Generate invitation code.
+
             $inviteCode = strtoupper(bin2hex(random_bytes(5)));
 
-            // Create the plan.
+
             $planId = $this->planRepository->createShowingPlan(
                 $userId,
                 $showingId,
@@ -143,7 +143,7 @@ class BookingService
                 $deadline
             );
 
-            // Save the price breakdown.
+
             if (!$this->planRepository->insertPlanPriceLines(
                 $planId,
                 $priceLines
@@ -153,7 +153,7 @@ class BookingService
                 );
             }
 
-            // Assign the selected seats.
+
             $this->seatRepository->assignSeatsToPlan(
                 $planId,
                 $selectedSeats
@@ -324,10 +324,6 @@ class BookingService
         );
     }
 
-    /**
-     * @param Seat[] $availableSeats
-     * @return Seat[]
-     */
     private function findConsecutiveSeats(array $availableSeats, int $people): array
     {
         $currentRow = [];

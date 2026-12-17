@@ -8,7 +8,6 @@ class ShowingRepository
     {
         $this->connection = $connection;
     }
-    //: array to force array return
     public function getUpcomingShowingsByFilm(int $filmId): array
     {
         $sql = "SELECT showing_id, film_id, hall_id, starts_at, ends_at, base_price
@@ -29,7 +28,7 @@ class ShowingRepository
 
         return array_map(fn(array $row) => $this->mapRowToShowing($row), $rows);
     }
-    //gets films with upcoming showings
+
     public function getNowShowing(): array
     {
         $sql = "SELECT
@@ -103,7 +102,7 @@ class ShowingRepository
         $rows = mysqli_fetch_all($result, MYSQLI_ASSOC);
         mysqli_stmt_close($stmt);
 
-        // Each row is a showing with film data — return Showing objects enriched with film fields via Film
+
         $result = [];
 
         foreach ($rows as $row) {
@@ -172,7 +171,7 @@ class ShowingRepository
 
         return $showings;
     }
-    //gets a list of all showings allowing to switch between past and all
+
     public function getAllShowings($futureOnly = false)
     {
         $sql = "
@@ -210,7 +209,6 @@ class ShowingRepository
         );
     }
 
-    //check if a showing already has bookings
     public function hasBookings(int $showingId)
     {
         $sql = "SELECT COUNT(*) AS plan_count
@@ -426,7 +424,7 @@ class ShowingRepository
     {
         $sql = "SELECT COUNT(*) AS showing_count
             FROM showing
-            WHERE film_id = ?"; // check whether your table is named `showing` or `showings`
+            WHERE film_id = ?";
 
         $stmt = mysqli_prepare($this->connection, $sql);
         mysqli_stmt_bind_param($stmt, "i", $filmId);

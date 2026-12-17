@@ -52,7 +52,7 @@ $currentPage = 'films';
                     </p>
                 <?php endif; ?>
 
-                <!-- Select plan -->
+
                 <form method="GET" action="invoices.php">
                     <div class="form-group">
                         <label for="plan_id">Select plan</label>
@@ -75,7 +75,7 @@ $currentPage = 'films';
                     <button type="submit" class="invoiceButton">Select plan</button>
                 </form>
 
-                <!-- Select participant -->
+
                 <?php if ($selectedPlanId && !empty($participants)): ?>
 
                     <form method="POST" action="invoices.php">

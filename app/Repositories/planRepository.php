@@ -453,9 +453,6 @@ class PlanRepository
         );
     }
 
-    /**
-     * Plan + join fields for UI (strict: display data not on Plan entity).
-     */
     private function mapRowToPlan(array $row): PlanViewDto
     {
         $dto = new PlanViewDto($this->mapRowToPlanEntity($row));

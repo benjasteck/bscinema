@@ -9,7 +9,7 @@ if (isset($_GET['people'], $_GET['date'])) {
 
 $selectedDate = $_GET['date'] ?? date('Y-m-d');
 
-// Validate date
+
 $dateObject = is_string($selectedDate)
     ? DateTime::createFromFormat('!Y-m-d', $selectedDate)
     : false;
@@ -18,7 +18,7 @@ if (!$dateObject || $dateObject->format('Y-m-d') !== $selectedDate) {
     $selectedDate = date('Y-m-d');
 }
 
-// Get selected number of people
+
 $people = isset($_GET['people']) ? (int) $_GET['people'] : 1;
 $people = max(1, min(10, $people));
 
@@ -61,7 +61,7 @@ extract($filmsData);
     <section id="ticket-section">
         <div class="section-container">
 
-            <!-- Left Column: Content & Filters -->
+
             <div class="ticket-info">
                 <span class="ticket-eyebrow">Movie list</span>
 
@@ -73,7 +73,7 @@ extract($filmsData);
                     Pick a time and we'll hold 5 seats side by side.
                 </p>
 
-                <!-- Filter Pills -->
+
                 <div class="filter-pills">
                     <button class="pill active" data-filter="all">All</button>
                     <button class="pill" data-filter="afternoon">Afternoon</button>
@@ -83,25 +83,25 @@ extract($filmsData);
                 </div>
             </div>
 
-            <!-- Right Column: Ticket Widget -->
+
             <div class="ticket-wrapper">
                 <div class="ticket">
 
-                    <!-- Left Stub -->
+
                     <div class="ticket-stub">
                         <span class="stub-text">From your<br>plan</span>
                     </div>
 
-                    <!-- Perforation Separator (Dotted Line + Half Circles) -->
+
                     <div class="ticket-perforation">
                         <div class="notch top"></div>
                         <div class="line"></div>
                         <div class="notch bottom"></div>
                     </div>
 
-                    <!-- Right Main Body -->
+
                     <div class="ticket-body">
-                        <!-- Control 1 -->
+
                         <div class="ticket-control">
                             <span class="control-label">How many of you?</span>
                             <div class="counter-box">
@@ -111,7 +111,7 @@ extract($filmsData);
                             </div>
                         </div>
 
-                        <!-- Control 2 -->
+
                         <div class="ticket-control">
                             <span class="control-label">Which day works best?</span>
                             <div class="dropdown-group">
@@ -133,12 +133,12 @@ extract($filmsData);
     </section>
     <section id="showings">
         <div class="carousel-container">
-            <!-- Left Navigation Arrow -->
+
             <button class="carousel-btn prev-btn" id="prevBtn">&#10094;</button>
 
-            <!-- Scrollable Track -->
+
             <div class="carousel-track" id="carouselTrack">
-                <!-- Movie Card 1 -->
+
                 <?php foreach ($films as $entry): ?>
                     <?php
                     $filmObj = $entry['film'];
@@ -203,7 +203,7 @@ extract($filmsData);
                 <?php endforeach; ?>
 
 
-                <!-- Right Navigation Arrow -->
+
                 <button class="carousel-btn next-btn" id="nextBtn">&#10095;</button>
             </div>
     </section>

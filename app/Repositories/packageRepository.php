@@ -192,8 +192,7 @@ class PackageRepository
         );
     }
 
-    // A duplicate throws mysqli_sql_exception (code 1062) because of
-    // MYSQLI_REPORT_STRICT. BookingService::addPackageToPlan catches it.
+    // dublicate vil kaste en error
     public function addPackageToPlan(int $planId, int $packageId, int $priceOre)
     {
         $sql = "INSERT INTO plans_package

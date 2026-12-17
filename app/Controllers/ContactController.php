@@ -22,7 +22,7 @@ class ContactController
         $phone = trim($_POST['phone'] ?? '');
         $message = trim($_POST['message'] ?? '');
 
-        // Validate required fields.
+        // Valider fields.
         if (
             $firstName === '' ||
             $lastName === '' ||
@@ -37,7 +37,7 @@ class ContactController
             exit;
         }
 
-        // Send the email.
+        // Send email.
         $sent = $this->emailService->sendContactMessage(
             $firstName,
             $lastName,

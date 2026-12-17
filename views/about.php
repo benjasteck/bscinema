@@ -41,7 +41,7 @@ extract($aboutData);
     <section id="about">
         <div class="about-container">
 
-            <!-- Left Column: Content -->
+
             <div class="about-content">
                 <span class="about-eyebrow">About us</span>
 
@@ -60,7 +60,7 @@ extract($aboutData);
                     <?php endforeach; ?>
                 </div>
 
-                <!-- Feature Pills -->
+
                 <div class="about-pills">
                     <span class="pill">
                         <?= (int) $cinemaStats['hall_count'] ?> halls
@@ -73,14 +73,14 @@ extract($aboutData);
                     <span class="pill">Open all days</span>
                 </div>
 
-                <!-- Action Buttons -->
+
                 <div class="about-actions">
                     <a href="#ticket-helper" class="btn-primary">Jump to ticket helper</a>
                     <a href="#read-more" class="btn-link">Read more &rarr;</a>
                 </div>
             </div>
 
-            <!-- Right Column: Tilted Photo Collage -->
+
             <div class="about-gallery">
                 <div class="photo-card photo-1">
                     <img src="../assets/media/about1.jpg" alt="Cinema audience">

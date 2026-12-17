@@ -117,7 +117,7 @@ extract($homeData);
                                 </div>
                             </div>
 
-                            <!-- Day Selector Group (Right side of middle) -->
+
                             <div class="control-group">
                                 <label>Which day works best?</label>
                                 <div class="days-wrapper">
@@ -154,10 +154,10 @@ extract($homeData);
     <section id="showings">
         <h1>Now Showing</h1>
         <div class="carousel-container">
-            <!-- Left Navigation Arrow -->
+
             <button class="carousel-btn prev-btn" id="prevBtn">&#10094;</button>
 
-            <!-- Scrollable Track -->
+
             <div class="carousel-track" id="carouselTrack">
 
                 <?php foreach ($nowShowing as $film): ?>
@@ -185,7 +185,7 @@ extract($homeData);
 
             </div>
 
-            <!-- Right Navigation Arrow -->
+
             <button class="carousel-btn next-btn" id="nextBtn">&#10095;</button>
         </div>
     </section>
@@ -196,7 +196,7 @@ extract($homeData);
         <p class="modal-intro">Choose a showing to continue.</p>
 
         <div id="showingList" class="showing-list">
-            <!-- Showings will be loaded here -->
+
         </div>
 
         <p id="showingMessage" class="showing-message"></p>
@@ -214,7 +214,7 @@ extract($homeData);
                     <h1>How It Works</h1>
                     <div class="steps-container">
 
-                        <!-- Step 1 -->
+
                         <div class="step-item">
                             <div class="step-number">1</div>
                             <div class="step-content">
@@ -227,7 +227,7 @@ extract($homeData);
                             </div>
                         </div>
 
-                        <!-- Step 2 -->
+
                         <div class="step-item">
                             <div class="step-number">2</div>
                             <div class="step-content">
@@ -239,7 +239,7 @@ extract($homeData);
                             </div>
                         </div>
 
-                        <!-- Step 3 -->
+
                         <div class="step-item">
                             <div class="step-number">3</div>
                             <div class="step-content">
@@ -250,7 +250,7 @@ extract($homeData);
                             </div>
                         </div>
 
-                        <!-- CTA Button -->
+
 
 
                     </div>
@@ -260,15 +260,15 @@ extract($homeData);
                 </div>
                 <div class="howItWorksContainerRight">
                     <div class="polaroid-collage">
-                        <!-- Top Photo -->
+
                         <div class="polaroid p1">
                             <img src="assets/media/photo1.jpg" alt="Cinema group">
                         </div>
-                        <!-- Middle Photo -->
+
                         <div class="polaroid p2">
                             <img src="assets/media/photo2.jpg" alt="Friends eating popcorn">
                         </div>
-                        <!-- Bottom Photo -->
+
                         <div class="polaroid p3">
                             <img src="assets/media/photo3.jpg" alt="Cinema selfie">
                         </div>
@@ -736,7 +736,7 @@ extract($homeData);
         </div>
         <div class="video-row-container">
 
-            <!-- Card 1 -->
+
             <div class="video-card">
                 <div class="embed-wrapper">
                     <iframe src="https://www.youtube.com/embed/5SPagcO2c_U" title="Walk in with us" frameborder="0"
@@ -751,7 +751,7 @@ extract($homeData);
                 </div>
             </div>
 
-            <!-- Card 2 -->
+
             <div class="video-card">
                 <div class="embed-wrapper">
                     <iframe src="https://www.youtube.com/embed/a8YscTKebMY?si=hqvaYOUBrCeCwKhi"
@@ -870,7 +870,7 @@ extract($homeData);
     <section id="about">
         <div class="about-container">
 
-            <!-- Left Column: Content -->
+
             <div class="about-content">
                 <span class="about-eyebrow">About us</span>
 
@@ -889,7 +889,7 @@ extract($homeData);
                     <?php endforeach; ?>
                 </div>
 
-                <!-- Feature Pills -->
+
                 <div class="about-pills">
                     <span class="pill">
                         <?= (int) $cinemaStats['hall_count'] ?> halls
@@ -902,14 +902,14 @@ extract($homeData);
                     <span class="pill">Open all days</span>
                 </div>
 
-                <!-- Action Buttons -->
+
                 <div class="about-actions">
                     <a href="#header" class="btn-primary">Jump to ticket helper</a>
                     <a href="/cinema/views/about.php" class="btn-link">Read more &rarr;</a>
                 </div>
             </div>
 
-            <!-- Right Column: Tilted Photo Collage -->
+
             <div class="about-gallery">
                 <div class="photo-card photo-1">
                     <img src="assets/media/about1.jpg" alt="Cinema audience">

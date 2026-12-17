@@ -9,10 +9,7 @@ class AuthController
         $this->userRepository = $userRepository;
     }
 
-    /**
-     * Sends visitors who are not logged in to the login page.
-     * After logging in they are returned to the page they asked for.
-     */
+    //send til login hvis ikke logget ind, ellers bare fortsæt.
     public function requireLogin()
     {
         if (!isset($_SESSION['user_id'])) {
@@ -23,20 +20,14 @@ class AuthController
         }
     }
 
-    /**
-     * Only lets admins through.
-     *
-     * The role is read from the database on every request instead of
-     * trusting the value stored in the session at login. That way an admin
-     * who is demoted or deleted loses access immediately.
-     */
+    // kun admin.
     public function requireAdmin()
     {
         $this->requireLogin();
 
         $user = $this->userRepository->getUserRole((int) $_SESSION['user_id']);
 
-        // The account no longer exists: end the session.
+        // hvis forsøg på at tilgå admin-sektion uden at være admin.
         if (!$user) {
             session_unset();
             session_destroy();
@@ -45,7 +36,7 @@ class AuthController
             exit;
         }
 
-        // Keep the session in step with the database (the nav reads it).
+
         $_SESSION['role'] = $user->getRole();
 
         if ($user->getRole() !== 'admin') {

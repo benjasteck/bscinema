@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Read model: film + list-only fields from joins (not film table columns).
- */
 class FilmCardDto
 {
     private Film $film;
@@ -24,7 +21,7 @@ class FilmCardDto
         return $this->startingPrice;
     }
 
-    // Delegate common film fields so views can keep $film->getTitle() style on the DTO
+    // hold film fields i dto, så vi ikke behøver at kalde film getfilm getx() for at få adgang til dem.
     public function getFilmId(): ?int
     {
         return $this->film->getFilmId();

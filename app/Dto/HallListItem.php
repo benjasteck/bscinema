@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Read model: Hall + seat count from join (for about / hall lists).
- */
 class HallListItem
 {
     private Hall $hall;

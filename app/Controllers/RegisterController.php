@@ -15,7 +15,7 @@ class RegisterController
     {
         $redirect = $_POST['redirect'] ?? $_GET['redirect'] ?? '/cinema/index.php';
 
-        // Only allow redirects within our own website.
+        // kun tillad redirects inden for vores egen hjemmeside.
         if (
             !is_string($redirect) ||
             !str_starts_with($redirect, '/cinema/') ||
@@ -26,8 +26,6 @@ class RegisterController
 
         $errors = [];
 
-        // Values shown again in the form after a failed attempt.
-        // Passwords are never sent back to the browser.
         $old = [
             'name' => '',
             'email' => '',
@@ -111,7 +109,7 @@ class RegisterController
             $errors[] = "Please select a valid customer type.";
         }
 
-        // The birthday is optional.
+        // fødselsdag er valgfrit.
         if ($birthdayInput !== '') {
             $date = is_string($birthdayInput)
                 ? DateTime::createFromFormat('!Y-m-d', $birthdayInput)
@@ -129,10 +127,7 @@ class RegisterController
         return $errors;
     }
 
-    /**
-     * Creates the account and logs the user in.
-     * Redirects on success, returns a list of errors on failure.
-     */
+    // laver en konto og logger brugeren ind, eller returnerer en fejlbesked.
     private function register($name, $email, $password, $birthday, $userType, $redirect)
     {
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
@@ -148,7 +143,7 @@ class RegisterController
             );
         } catch (mysqli_sql_exception $e) {
 
-            // 1062 = duplicate entry (the email is already registered).
+            // 1062 = duplicate entry
             if ((int) $e->getCode() === 1062) {
                 return ["An account with this email address already exists."];
             }
@@ -162,7 +157,6 @@ class RegisterController
             return ["Could not create your account. Please try again."];
         }
 
-        // Log the new user in, the same way LoginController does.
         $roleRow = $this->userRepository->getUserRole($userId);
 
         session_regenerate_id(true);

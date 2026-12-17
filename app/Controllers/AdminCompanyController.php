@@ -13,20 +13,18 @@ class AdminCompanyController
 
     public function index()
     {
-        // Only admins are allowed on this page.
+        // Admin auth
         $this->authController->requireAdmin();
 
-        // A message for each section of the page (shown under its heading).
         $messages = [
             'company' => null,
             'hours' => null,
             'contact' => null
         ];
 
-        // Which section failed to save (if any).
         $failedSection = '';
 
-        // Show the success message from the save that just happened.
+        // vis save succes
         if (isset($_SESSION['company_flash'])) {
             $section = $_SESSION['company_flash']['section'];
 
@@ -38,7 +36,7 @@ class AdminCompanyController
             unset($_SESSION['company_flash']);
         }
 
-        // Save whichever form was submitted.
+        // type form
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if (isset($_POST['save_company'])) {
@@ -71,12 +69,11 @@ class AdminCompanyController
             }
         }
 
-        // Load domain objects for the forms.
         $company = $this->companyRepository->getCompanyInfo();
         $hours = $this->companyRepository->getOpeningHours() ?: [];
         $contact = $this->companyRepository->getContactInfo();
 
-        // If a save failed, overwrite object fields with what the admin typed.
+        // hvis db failed, gemmes de indtastede værdier i objektet, så de kan vises i form igen.
         if ($failedSection === 'company' && $company) {
             $company->setHeading(trim($_POST['heading'] ?? ''));
             $company->setBodyText(trim($_POST['body_text'] ?? ''));
@@ -88,7 +85,7 @@ class AdminCompanyController
             $contact->setAddress(trim($_POST['address'] ?? ''));
         }
 
-        // Prepare each OpeningHours object for the form (display values via setters).
+        // hvis db failed, gemmes de indtastede værdier i objektet, så de kan vises i form igen.
         foreach ($hours as $hour) {
             $id = $hour->getOpeningHoursId();
 
@@ -100,7 +97,7 @@ class AdminCompanyController
                 $hour->setCloses($closes);
                 $hour->setIsClosed($isClosed);
             } else {
-                // Cut "10:00:00" down to "10:00" for the time inputs.
+                // omskær time til kun at vise HH:MM.
                 if ($hour->getOpens()) {
                     $hour->setOpens(substr($hour->getOpens(), 0, 5));
                 }
@@ -118,7 +115,6 @@ class AdminCompanyController
         ];
     }
 
-    //returns nothin if succesful
 
     private function saveCompany()
     {
@@ -139,14 +135,13 @@ class AdminCompanyController
             error_log($e->getMessage());
             return "Could not update the company description.";
         }
-
+        //hvis good returner nada
         return '';
     }
 
     private function saveHours()
     {
-        // Go through the rows that exist in the database and read the
-        // submitted values for each one. That way only real rows are saved.
+        // basere på eksisterende tider, så jeinere ikke kan indsætte ekstra opening hours.
         $existingHours = $this->companyRepository->getOpeningHours();
         $hoursToSave = [];
 
@@ -158,7 +153,7 @@ class AdminCompanyController
             $isClosed = isset($_POST['hours'][$id]['is_closed']) ? 1 : 0;
 
             if ($isClosed == 1) {
-                // Closed days have no opening times.
+                // hvis der lukket så er der jo æt nogen tider vi åbner på.
                 $opens = null;
                 $closes = null;
             } elseif ($opens === '' || $closes === '') {
@@ -198,7 +193,7 @@ class AdminCompanyController
             return "Please enter a valid email address.";
         }
 
-        // Same limits as the database columns.
+        // same længde som database.
         if (strlen($email) > 150 || strlen($phone) > 30 || strlen($address) > 150) {
             return "One of the fields is too long.";
         }
@@ -213,10 +208,7 @@ class AdminCompanyController
         return '';
     }
 
-    // ------------------------------------------------------------------
-    // After a successful save we redirect back to the page, so that
-    // refreshing the browser does not submit the form a second time.
-    // ------------------------------------------------------------------
+    // efter save redirect til company.php med flash message.
 
     private function redirectAfterSave($section, $text)
     {

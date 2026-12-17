@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Read model: Invoice + participant name/email from join (admin invoice detail).
- */
 class InvoiceDetailDto
 {
     private Invoice $invoice;

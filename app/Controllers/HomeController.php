@@ -55,7 +55,6 @@ class HomeController
             exit;
         }
 
-        // Get homepage content.
         $nowShowing = $this->showingRepository->getNowShowing();
 
         $featuredPackages = $this->packageRepository->getFeaturedPackages();
@@ -68,19 +67,18 @@ class HomeController
 
         $cinemaStats = $this->hallRepository->getCinemaStats();
 
-        // Attach package timelines on Package objects.
+        // sæt timeline på package objects.
         foreach ($featuredPackages as $package) {
             $package->setTimeline($this->packageRepository->getPackageTimeline($package->getPackageId()));
         }
 
-        // Get event timelines on Event objects.
+        // sæt timeline på event objects.
         foreach ($featuredEvents as $event) {
             if (is_object($event)) {
                 $event->setTimeline($this->eventRepository->getEventTimeline($event->getEventId()));
             }
         }
 
-        // Get personal offer.
         $personalOffer = null;
 
         if (isset($_SESSION['user_id'])) {

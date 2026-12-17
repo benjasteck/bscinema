@@ -22,18 +22,48 @@ class UserOffer
         $this->expiresAt = $expiresAt;
     }
 
-    public function getUserId(): ?int { return $this->userId; }
-    public function setUserId(?int $userId): void { $this->userId = $userId; }
+    public function getUserId(): ?int
+    {
+        return $this->userId;
+    }
+    public function setUserId(?int $userId): void
+    {
+        $this->userId = $userId;
+    }
 
-    public function getOfferId(): ?int { return $this->offerId; }
-    public function setOfferId(?int $offerId): void { $this->offerId = $offerId; }
+    public function getOfferId(): ?int
+    {
+        return $this->offerId;
+    }
+    public function setOfferId(?int $offerId): void
+    {
+        $this->offerId = $offerId;
+    }
 
-    public function getIsRedeemed(): ?bool { return $this->isRedeemed; }
-    public function setIsRedeemed(?bool $isRedeemed): void { $this->isRedeemed = $isRedeemed; }
+    public function getIsRedeemed(): ?bool
+    {
+        return $this->isRedeemed;
+    }
+    public function setIsRedeemed(?bool $isRedeemed): void
+    {
+        $this->isRedeemed = $isRedeemed;
+    }
 
-    public function getRedeemedAt(): ?string { return $this->redeemedAt; }
-    public function setRedeemedAt(?string $redeemedAt): void { $this->redeemedAt = $redeemedAt; }
+    public function getRedeemedAt(): ?string
+    {
+        return $this->redeemedAt;
+    }
+    public function setRedeemedAt(?string $redeemedAt): void
+    {
+        $this->redeemedAt = $redeemedAt;
+    }
 
-    public function getExpiresAt(): ?string { return $this->expiresAt; }
-    public function setExpiresAt(?string $expiresAt): void { $this->expiresAt = $expiresAt; }
+    public function getExpiresAt(): ?string
+    {
+        return $this->expiresAt;
+    }
+    public function setExpiresAt(?string $expiresAt): void
+    {
+        $this->expiresAt = $expiresAt;
+    }
 }

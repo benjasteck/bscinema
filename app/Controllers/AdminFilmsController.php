@@ -15,7 +15,7 @@ class AdminFilmsController
 
     public function index()
     {
-        // Only admins are allowed on this page.
+        // admin auth
         $this->authController->requireAdmin();
 
 
@@ -67,7 +67,7 @@ class AdminFilmsController
 
                 $message = ['type' => 'error', 'text' => $error];
 
-                // Keep what the admin typed so nothing is lost.
+                // gem hvad der blev indtastet i form, så vi kan vise det igen i form hvis der er fejl.
                 $filmData = [
                     'film_id' => trim($_POST['film_id'] ?? ''),
                     'title' => trim($_POST['title'] ?? ''),
@@ -100,11 +100,10 @@ class AdminFilmsController
         }
 
         if (isset($_GET['edit'])) {
-            // Fill the form with the film that is being edited.
+            // fyld form med data fra db.
             $film = $this->filmRepository->getFilmById((int) $_GET['edit']);
 
             if ($film) {
-                // Form state only — not a domain object turned into an array for display
                 $filmData = [
                     'film_id' => $film->getFilmId(),
                     'title' => $film->getTitle(),

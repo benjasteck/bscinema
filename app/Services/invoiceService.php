@@ -47,11 +47,11 @@ class InvoiceService
             // Packages still attached to the plan.
             $packages = $this->invoiceRepository->getPlanPackages($planId);
 
-            /** @var InvoiceLine[] $invoiceLines */
+
             $invoiceLines = [];
             $total = 0.0;
 
-            // PlanPriceLine → InvoiceLine
+
             foreach ($priceLines as $line) {
                 $unitPrice = (float) $line->getUnitPrice();
 
@@ -66,7 +66,7 @@ class InvoiceService
                 $total += $unitPrice;
             }
 
-            // Packages → InvoiceLine
+
             foreach ($packages as $package) {
                 $rawPrice = method_exists($package, 'getPrice') && $package->getPrice() !== null
                     ? $package->getPrice()
@@ -95,7 +95,7 @@ class InvoiceService
                 $total
             );
 
-            // Persist each InvoiceLine object
+
             foreach ($invoiceLines as $line) {
                 $line->setInvoiceId((int) $invoiceId);
                 $this->invoiceRepository->createInvoiceLine($line);

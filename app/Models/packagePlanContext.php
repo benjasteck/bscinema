@@ -1,9 +1,6 @@
 <?php
 
-/**
- * Join of plan + package + seat count used when adding a package to a plan.
- * Not a table entity — a domain context object for eligibility checks.
- */
+// context object for plan + package join query
 class PackagePlanContext
 {
     private ?int $planId = null;

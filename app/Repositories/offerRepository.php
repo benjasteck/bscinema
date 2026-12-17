@@ -69,7 +69,7 @@ class OfferRepository
         $offers = [];
 
         while ($row = mysqli_fetch_assoc($result)) {
-            $offers[] = $this->mapRowToOffer($row);  // new Offer(...)
+            $offers[] = $this->mapRowToOffer($row);
         }
 
         mysqli_stmt_close($stmt);

@@ -62,7 +62,7 @@ function formatPaymentPrice($price)
 
         <div class="pay-ticket-section-container">
 
-            <!-- Left Column: Payment Form -->
+
             <div class="pay-left">
 
                 <div>
@@ -97,7 +97,7 @@ function formatPaymentPrice($price)
             </div>
 
 
-            <!-- Right Column: Invoice -->
+
             <div class="ticket-summary-card">
 
                 <div class="ticket-summary-header">

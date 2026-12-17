@@ -57,23 +57,23 @@ extract($bookingsData);
 
                 <tbody>
                     <?php if (empty($showings)): ?>
-                        <tr>
-                            <td colspan="8">No showings found.</td>
-                        </tr>
+                    <tr>
+                        <td colspan="8">No showings found.</td>
+                    </tr>
                     <?php endif; ?>
 
                     <?php foreach ($showings as $showing): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($showing->getFilmTitle() ?? $showing->getFilmId()) ?></td>
-                            <td><?= htmlspecialchars($showing->getHallName()) ?></td>
-                            <td><?= htmlspecialchars(date('d/m/Y H:i', strtotime($showing->getStartsAt()))) ?></td>
-                            <td><?= $showing->getTotalSeats() ?></td>
-                            <td><?= $showing->getConfirmedSeats() ?></td>
-                            <td><?= $showing->getHeldSeats() ?></td>
-                            <td><?= $showing->getFreeSeats() ?></td>
-                            <td><?= htmlspecialchars(number_format(((float) $showing->getRevenue()) / 100, 2, ',', '.') . ' kr.') ?>
-                            </td>
-                        </tr>
+                    <tr>
+                        <td><?= htmlspecialchars($showing->getFilmTitle() ?? $showing->getFilmId()) ?></td>
+                        <td><?= htmlspecialchars($showing->getHallName()) ?></td>
+                        <td><?= htmlspecialchars(date('d/m/Y H:i', strtotime($showing->getStartsAt()))) ?></td>
+                        <td><?= $showing->getTotalSeats() ?></td>
+                        <td><?= $showing->getConfirmedSeats() ?></td>
+                        <td><?= $showing->getHeldSeats() ?></td>
+                        <td><?= $showing->getFreeSeats() ?></td>
+                        <td><?= htmlspecialchars(number_format(((float) $showing->getRevenue()) / 100, 2, ',', '.') . ' kr.') ?>
+                        </td>
+                    </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>

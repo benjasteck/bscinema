@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Read model: Offer + display fields for the offers page.
- */
 class OfferListItem
 {
     private Offer $offer;
@@ -43,7 +40,7 @@ class OfferListItem
         return $this->discountLabel;
     }
 
-    // Convenience for the view
+    // nemhed for view
     public function getTitle(): ?string
     {
         return $this->offer->getTitle();

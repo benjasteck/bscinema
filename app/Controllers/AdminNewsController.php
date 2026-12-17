@@ -13,10 +13,9 @@ class AdminNewsController
 
     public function index()
     {
-        // Only admins are allowed on this page.
+        // admin auth
         $this->authController->requireAdmin();
 
-        // The message shown at the top of the page (or null for no message).
         $message = null;
 
         if (isset($_GET['saved'])) {
@@ -27,7 +26,6 @@ class AdminNewsController
             $message = ['type' => 'success', 'text' => 'News article deleted.'];
         }
 
-        // The form starts empty, ready to create a new article.
         $form = [
             'news_id' => '',
             'title' => '',
@@ -56,7 +54,7 @@ class AdminNewsController
 
                 $message = ['type' => 'error', 'text' => $error];
 
-                // Show what the admin typed so nothing is lost.
+                // gem hvad der blev indtastet i form, så vi kan vise det igen i form hvis der er fejl.
                 $form = [
                     'news_id' => trim($_POST['news_id'] ?? ''),
                     'title' => trim($_POST['title'] ?? ''),
@@ -68,7 +66,7 @@ class AdminNewsController
             }
         } elseif (isset($_GET['edit'])) {
 
-            // Fill the form with the article that is being edited.
+            // hent data fra db og fyld form med det.
             $article = $this->newsRepository->getAdminNewsById((int) $_GET['edit']);
 
             if ($article) {
@@ -85,7 +83,7 @@ class AdminNewsController
             }
         }
 
-        // The list of all articles (News objects).
+        // hent alle artikler til admin oversigten.
         $articles = $this->newsRepository->getAdminNews();
 
         return [
@@ -96,9 +94,7 @@ class AdminNewsController
         ];
     }
 
-    // ------------------------------------------------------------------
-    // Each method returns an error message, or '' if it worked.
-    // ------------------------------------------------------------------
+    // returnere en fejlbesked hvis der er fejl, ellers en tom string.
 
     private function saveNews()
     {
@@ -117,7 +113,7 @@ class AdminNewsController
             return "Please choose a valid status.";
         }
 
-        // Same limits as the database columns.
+        // samme som i db.
         if (strlen($title) > 150 || strlen($image) > 255) {
             return "The title or the image path is too long.";
         }
@@ -128,7 +124,7 @@ class AdminNewsController
             return "Please enter a valid publication date.";
         }
 
-        // An empty news_id means we are creating a new article.
+        // tom news id = ny news.
         if ($newsId === '') {
             $newsId = null;
         } else {
@@ -139,7 +135,7 @@ class AdminNewsController
             }
         }
 
-        // No image is stored as NULL.
+        // hvis ingen billede er valgt.
         if ($image === '') {
             $image = null;
         }
@@ -179,8 +175,6 @@ class AdminNewsController
         return '';
     }
 
-    // After a save or delete we redirect back to the page, so that
-    // refreshing the browser does not submit the form a second time.
     private function redirect($url)
     {
         header("Location: " . $url);

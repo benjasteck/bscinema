@@ -56,7 +56,7 @@ extract($profileData);
         </div>
 
 
-        <!-- Active bookings -->
+
 
         <div class="bookings-section">
 
@@ -147,7 +147,7 @@ extract($profileData);
         </div>
 
 
-        <!-- Membership and offers -->
+
 
         <div class="profile-perks-section">
 
@@ -283,7 +283,7 @@ extract($profileData);
     </div>
 
 
-    <!-- Booking history -->
+
 
     <div class="booking-history-section">
 

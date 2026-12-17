@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Domain model: Film
- * Pure business entity. No DB knowledge, no array conversion API.
- */
 class Film
 {
     private ?int $filmId = null;
@@ -19,7 +15,6 @@ class Film
     private array $genres = [];
     private array $castMembers = [];
 
-    // Read-model extras used on listing screens (set by repository when joined)
     private ?float $startingPrice = null;
     private ?string $nextShowing = null;
 
@@ -162,7 +157,7 @@ class Film
         $this->nextShowing = $nextShowing;
     }
 
-    /** Genre names as a single string for display */
+
     public function getGenreNames(): string
     {
         if ($this->genres === []) {

@@ -23,7 +23,7 @@ class AdminInvoiceController
 
     public function index()
     {
-        // Only admins are allowed on this page.
+        // admin auth
         $this->authController->requireAdmin();
         $invoiceError = "";
         $message = null;

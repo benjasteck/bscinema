@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Read model: showing + joined film title, hall name, plan count.
- */
 class ShowingListDto
 {
     private Showing $showing;

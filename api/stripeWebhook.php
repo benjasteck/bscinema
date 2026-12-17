@@ -4,14 +4,14 @@ require_once __DIR__ . '/../app/bootstrap.php';
 
 header('Content-Type: application/json');
 
-// Stripe sends webhook events using POST.
+// striper sender en webhook og vi vil ikk ha andre req.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['error' => 'Invalid request method.']);
     exit;
 }
 
-// Get the raw request body and Stripe signature.
+// hent req body.
 $payload = file_get_contents('php://input');
 $signatureHeader = $_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '';
 
@@ -21,7 +21,7 @@ if (!$payload || !$signatureHeader) {
     exit;
 }
 
-// Verify the Stripe webhook signature.
+// Verify.
 $signatureParts = [];
 
 foreach (explode(',', $signatureHeader) as $part) {
@@ -68,7 +68,7 @@ if (!$signatureValid) {
     exit;
 }
 
-// Decode the verified Stripe event.
+// Decode
 $event = json_decode($payload, true);
 
 if (!$event || empty($event['type'])) {
@@ -78,9 +78,9 @@ if (!$event || empty($event['type'])) {
 }
 
 try {
-
+    // find payment intent id
     $paymentIntentId = $event['data']['object']['id'] ?? null;
-
+    //gør forskellige ting afhængig af event type
     switch ($event['type']) {
 
         case 'payment_intent.succeeded':
@@ -98,7 +98,7 @@ try {
                     $paymentIntentId
                 );
 
-                // Already paid means Stripe delivered this event again.
+                // allerede betalt
                 if ($status !== 'paid') {
                     throw new RuntimeException(
                         'Could not mark payment as paid. Current status: ' .
@@ -119,14 +119,13 @@ try {
             $updated = $paymentService->markStripePaymentFailed(
                 $paymentIntentId
             );
-
+            //repo opdatere kun hvis status er pending.
             if (!$updated) {
                 $status = $paymentService->getStripePaymentStatus(
                     $paymentIntentId
                 );
 
-                // Already failed or paid: nothing more to do.
-                // Never downgrade a successful payment.
+                // allerede failed eller paid, vi vil ikk lave nogle changes.
                 if (!in_array($status, ['failed', 'paid'], true)) {
                     throw new RuntimeException(
                         'Could not mark payment as failed. Current status: ' .
@@ -138,7 +137,7 @@ try {
             break;
 
         default:
-            // Ignore events we do not handle.
+            // ignorer andre events, vi vil ikk lave noget med dem.
             break;
     }
 
